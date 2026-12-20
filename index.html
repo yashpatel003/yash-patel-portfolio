@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-mode="scope">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%SITE_NAME% — %SITE_TITLE%</title>
+    <meta name="description" content="%SITE_DESCRIPTION%" />
+    <meta name="author" content="%SITE_NAME%" />
+    <meta name="keywords" content="Embedded Software Engineer, Firmware Engineer, Embedded C, FreeRTOS, Zephyr RTOS, Bluetooth LE Audio, BLE, Cortex-M33, nRF5340, NXP MCX N236, CAN-FD, %SITE_NAME%" />
+    <meta name="theme-color" content="#0B0E14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href="%SITE_URL%" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="%SITE_NAME%" />
+    <meta property="og:title" content="%SITE_NAME% — %SITE_TITLE%" />
+    <meta property="og:description" content="%SITE_DESCRIPTION%" />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:image" content="%SITE_URL%og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="%SITE_NAME% — %SITE_TITLE%" />
+    <meta property="profile:first_name" content="%SITE_FIRST%" />
+    <meta property="profile:last_name" content="%SITE_LAST%" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="%SITE_NAME% — %SITE_TITLE%" />
+    <meta name="twitter:description" content="%SITE_DESCRIPTION%" />
+    <meta name="twitter:image" content="%SITE_URL%og-image.png" />
+
+    <script type="application/ld+json">%SITE_JSONLD%</script>
+
+    <!-- Apply saved Datasheet Mode before first paint (no flash) -->
+    <script>
+      try { if (localStorage.getItem('yp-datasheet-mode') === '1') document.documentElement.dataset.mode = 'datasheet'; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding:2rem;font-family:system-ui;color:#E6EDF3;background:#0B0E14">
+        <h1>%SITE_NAME%</h1>
+        <p>%SITE_TITLE% · %SITE_LOCATION%</p>
+        <p>%SITE_DESCRIPTION%</p>
+        <p><a style="color:#F59E0B" href="mailto:%SITE_EMAIL%">%SITE_EMAIL%</a> · <a style="color:#F59E0B" href="%SITE_LINKEDIN%">LinkedIn</a> · <a style="color:#F59E0B" href="%SITE_GITHUB%">GitHub</a></p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
