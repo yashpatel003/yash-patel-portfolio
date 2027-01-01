@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useState, type CSSProperties, type MouseEvent } from 'react';
 import { site } from '../config/site';
 import { publication } from '../data/content';
 import { useTypewriter } from '../hooks/useTypewriter';
@@ -34,39 +34,9 @@ export function Hero() {
     { k: 'Published', v: 'Affordable LE Audio test automation', target: 'publication', title: publication.title },
   ];
 
-  // Depth parallax: the copy and the 3D board drift in opposite directions with the pointer,
-  // and (on desktop) the hero recedes in 3D as you scroll past it.
-  const heroRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = heroRef.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0, px = 0, py = 0;
-    const paint = () => {
-      raf = 0;
-      el.style.setProperty('--px', px.toFixed(3));
-      el.style.setProperty('--py', py.toFixed(3));
-      el.style.setProperty('--sp', Math.min(1, window.scrollY / Math.max(1, el.offsetHeight)).toFixed(3));
-    };
-    const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      px = e.clientX / window.innerWidth - 0.5;
-      py = e.clientY / window.innerHeight - 0.5;
-      queue();
-    };
-    window.addEventListener('pointermove', onMove, { passive: true });
-    window.addEventListener('scroll', queue, { passive: true });
-    return () => {
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('scroll', queue);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
   return (
-    <section id="top" ref={heroRef} className="hero" aria-labelledby="hero-title">
+    <section id="top" className="hero" aria-labelledby="hero-title">
       <CircuitBackground />
-      <div className="hero__floor" aria-hidden="true" />
       <div className="container hero__grid">
         <div className="hero__copy">
           <p className="hero__eyebrow load-in" style={d(0)}>

@@ -117,9 +117,3 @@ src/
   styles/               base · layout · sections · interactive · datasheet(print)
 scripts/generate-assets.mjs   résumé PDF + OG image generator
 ```
-
-## 3D layer
-
-- **Hero board** (`src/components/Chip3D.tsx`): a Three.js PCB + QFP scene. Pick MCX N236 / nRF5340 / ESP32 and the chip spins, re-prints its die and lights that target's buses with moving signal pulses; **Simulate TX** fires a packet along every active bus. Drag to rotate. Colours are read from the CSS tokens (`--cyan`, `--amber`, `--bg-2`, …), so the scene follows the theme. Bus routing, labels and frames live in `src/data/mcu.ts`, shared with the flat SVG fallback.
-- Three.js is **lazy-loaded** in its own chunk and only renders while the hero is on screen. The flat SVG schematic is used instead with reduced motion, in Datasheet Mode/print, or when WebGL is unavailable.
-- **CSS 3D** (`src/styles/motion.css`, "3D layer"): perspective scroll reveals, pointer tilt on `[data-spotlight]` cards (`useSpotlight`; cards using `useTilt3d`/`.tilt-3d` keep their own tilt), hero depth parallax and scroll recede, a perspective grid floor, and a hinged modal entrance — transform/opacity only, disabled for reduced motion.
