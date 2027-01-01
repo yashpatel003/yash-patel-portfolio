@@ -144,3 +144,89 @@ html[data-mode='datasheet'] [data-spotlight]::after { display: none; }
 @media print {
   .load-in, .hero__word-inner, [data-stagger] > *, .section-head__title { opacity: 1 !important; transform: none !important; }
 }
+
+/* =====================================================================
+   3D layer — perspective reveals, card tilt, hero depth, grid floor.
+   Everything here is transform/opacity only and is switched off for
+   reduced motion and Datasheet Mode below.
+   ===================================================================== */
+
+/* Scroll reveals rise out of the page in perspective */
+[data-reveal] { transform-origin: 50% 0%; }
+.reveal-on [data-reveal]:not([data-shown]) {
+  transform: perspective(1200px) translate3d(0, 34px, -40px) rotateX(10deg);
+}
+.reveal-on .section-head:not([data-shown]) .section-head__title {
+  transform: perspective(800px) translate3d(0, 18px, 0) rotateX(35deg);
+}
+.section-head__title { transform-origin: 50% 100%; }
+.reveal-on [data-stagger]:not([data-shown]) > * { transform: perspective(700px) translate3d(0, 14px, 0) rotateX(18deg); }
+
+/* Card tilt (values fed by useSpotlight) */
+[data-spotlight][data-shown]:not(.tilt-3d) {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: opacity 0.7s var(--ease), transform 0.6s var(--ease), border-color 0.3s ease;
+  will-change: transform;
+}
+[data-spotlight][data-tilting]:not(.tilt-3d) {
+  transition: opacity 0.7s var(--ease), transform 0.15s ease-out, border-color 0.3s ease;
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.9), 0 0 0 1px rgb(var(--cyan-rgb) / 0.12);
+}
+
+/* Hero depth: copy and board drift apart with the pointer; hero recedes on scroll */
+.hero { perspective: 1400px; }
+@media (min-width: 961px) {
+  .hero__grid {
+    transform: translate3d(0, calc(var(--sp, 0) * 60px), calc(var(--sp, 0) * -120px)) rotateX(calc(var(--sp, 0) * 8deg));
+    opacity: calc(1 - var(--sp, 0) * 0.55);
+    transform-origin: 50% 0%;
+  }
+}
+.hero__copy { translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -10px); transition: translate 0.4s var(--ease); }
+.hero__visual { translate: calc(var(--px, 0) * 18px) calc(var(--py, 0) * 12px); transition: translate 0.4s var(--ease); }
+.hero__title { translate: calc(var(--px, 0) * -10px) 0; transition: translate 0.5s var(--ease); }
+
+/* Perspective grid floor receding behind the hero */
+.hero__floor {
+  position: absolute; left: -20%; right: -20%; bottom: 0; height: 46%;
+  pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgb(var(--cyan-rgb) / 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--cyan-rgb) / 0.16) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(520px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 85%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 85%);
+  animation: floor-run 6s linear infinite;
+  opacity: 0.55;
+}
+@keyframes floor-run { to { background-position: 0 64px, 0 0; } }
+.hero__grid { position: relative; z-index: 1; }
+
+/* Modal swings in on a hinge */
+.modal[open] { animation: modal-in-3d 0.45s var(--ease); transform-origin: 50% 0%; }
+@keyframes modal-in-3d {
+  from { opacity: 0; transform: perspective(1400px) translate3d(0, 30px, -80px) rotateX(-12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__floor { animation: none; }
+  .hero__grid, .hero__copy, .hero__visual, .hero__title { transform: none; translate: none; opacity: 1; }
+  [data-spotlight][data-shown]:not(.tilt-3d) { transform: none; }
+  .modal[open] { animation: none; }
+  .chip3d { animation: none; }
+}
+html[data-mode='datasheet'] .hero__floor { display: none; }
+html[data-mode='datasheet'] .hero__grid,
+html[data-mode='datasheet'] .hero__copy,
+html[data-mode='datasheet'] .hero__visual,
+html[data-mode='datasheet'] .hero__title,
+html[data-mode='datasheet'] [data-spotlight] { transform: none !important; translate: none !important; opacity: 1 !important; }
+@media print {
+  .hero__floor { display: none; }
+  .hero__grid, .hero__copy, .hero__visual, .hero__title, [data-spotlight] { transform: none !important; translate: none !important; opacity: 1 !important; }
+}
+
+/* 3D reveals can briefly project past the viewport edge — clip without breaking sticky */
+#main { overflow-x: clip; }
